@@ -59,6 +59,22 @@ const Contact = () => {
             return;
         }
 
+        // Send contact submission to MetricBox without awaiting so window.open keeps user-gesture activation
+        fetch('https://metricsbox.vercel.app/api/contact', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'x-api-key': 'ml_live_76d6324cd56e4560849401b15e5d3cff'
+            },
+            body: JSON.stringify({
+                full_name: trimmedData.name,
+                email: trimmedData.email,
+                subject: 'Portfolio Contact',
+                message: trimmedData.message
+            }),
+            keepalive: true
+        }).catch(() => {});
+
         // Your WhatsApp number (91 is country code)
         const phoneNumber = "918056793899";
 

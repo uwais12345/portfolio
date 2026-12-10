@@ -76,6 +76,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- MetricBox Analytics -->
+    <script>
+      fetch('https://metricsbox.vercel.app/api/collect', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-api-key': 'ml_live_76d6324cd56e4560849401b15e5d3cff' },
+        body: JSON.stringify({ page_path: location.pathname, referrer: document.referrer })
+      });
+    </script>
   </head>
   <body>
     <div id="root"></div>
